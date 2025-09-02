@@ -420,7 +420,7 @@ def run_lrip(list_file: str, config_file: str, path2lig: str, grid_file: str, jo
             # docking_py = '%s/ipsf_py/docking/dock.py'%ipsf_py_home
             docking_py = '{}/docking/dock.py'.format(_get_resource())
             subprocess.run([
-                '%s/run'%schrodinger_home, 'python', docking_py,
+                '%s/run'%schrodinger_home, 'python3', docking_py,
                 '-j', job_name,
                 '-r', json_glide_run,
                 '-p', f'{job_name}_glide_parm.json'
@@ -453,7 +453,7 @@ def run_lrip(list_file: str, config_file: str, path2lig: str, grid_file: str, jo
                 if out_property != 'r_i_glide_gscore':
                     _write_log(log_file, '\nWARNING: The output ligand order is inconsistent with the order of their properties!')
                 subprocess.run([
-                    '%s/run'%schrodinger_home, 'python', export_str_py,
+                    '%s/run'%schrodinger_home, 'python3', export_str_py,
                     '-i', '%s_pv.maegz'%job_name, 
                     '-o', glide_out_sum_file,
                     '-p', out_property,
